@@ -1,24 +1,33 @@
 package com.example.inspireus;
 
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class SignupActivity extends AppCompatActivity {
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_signup);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+
+        EditText username, email, password, confirmPass;
+        Button btnSignUp;
+        TextView tvLoginLink;
+
+        @Override
+        protected void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+
+
+            setContentView(R.layout.activity_signup);
+
+
+            username = findViewById(R.id.username);
+            email = findViewById(R.id.email);
+            password = findViewById(R.id.password);
+            confirmPass = findViewById(R.id.confirmPass);
+            btnSignUp = findViewById(R.id.btnSignUp);
+            tvLoginLink = findViewById(R.id.tvLoginLink);
+        }
     }
-}

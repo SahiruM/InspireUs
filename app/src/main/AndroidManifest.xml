@@ -12,8 +12,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.InspireUs">
         <activity
-            android:name=".SigninActivity"
+            android:name=".test"
             android:exported="false" />
+        <activity
+            android:name=".SigninActivity"
+            android:exported="true" />
         <activity
             android:name=".SignupActivity"
             android:exported="true" />
