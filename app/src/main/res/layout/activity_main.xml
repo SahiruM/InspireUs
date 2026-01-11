@@ -38,8 +38,9 @@
                     android:id="@+id/profile_pic"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_avatar_placeholder" />
+                    android:scaleType="centerCrop"/>
+<!--                    android:src="@drawable/ic_avatar_placeholder" -->
+
             </androidx.cardview.widget.CardView>
         </RelativeLayout>
 
