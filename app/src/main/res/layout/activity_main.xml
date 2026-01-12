@@ -20,10 +20,10 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:fontFamily="sans-serif-black"
-                android:text="VibeCheck"
+                android:letterSpacing="0.05"
+                android:text="InspireUs"
                 android:textColor="#D2FF00"
-                android:textSize="20sp"
-                android:letterSpacing="0.05" />
+                android:textSize="40sp" />
 
             <androidx.cardview.widget.CardView
                 android:layout_width="45dp"
@@ -47,7 +47,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Hey there! ✨"
+            android:text="Hey username4"
             android:textColor="#888888"
             android:textSize="16sp" />
 
@@ -55,7 +55,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-black"
-            android:text="What's the energy\ntoday?"
+            android:text="Check your mood, your way"
             android:textColor="#FFFFFF"
             android:textSize="32sp"
             android:textStyle="bold" />
@@ -74,13 +74,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
+
                 <TextView
-                    android:text="Rapid Mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Quick Check"
                     android:textColor="#D2FF00"
                     android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:textStyle="bold" />
                 <TextView
                     android:text="Log it in one tap"
                     android:textColor="#BDBDBD"
@@ -88,7 +89,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
             </LinearLayout>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚡" android:textSize="28sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -105,13 +105,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
+
                 <TextView
-                    android:text="AI Mood Scan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Smart Mood"
                     android:textColor="#A066FF"
                     android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:textStyle="bold" />
                 <TextView
                     android:text="Deep vibe analysis"
                     android:textColor="#BDBDBD"
@@ -119,14 +120,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
             </LinearLayout>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🤖" android:textSize="28sp" />
         </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="40dp"
-            android:text="Daily Boosters"
+            android:text="Quick Access"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -149,18 +149,18 @@
                     android:background="@drawable/glass_card_base"
                     android:padding="20dp"
                     android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔥" android:textSize="24sp" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="3 Day Streak!"
+                        android:text="Weekly Mood Chart"
                         android:textColor="#FFFFFF"
                         android:textStyle="bold" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Keep the energy up."
+                        android:text="Track your emotional journey"
                         android:textColor="#888888"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -172,18 +172,18 @@
                     android:background="@drawable/glass_card_base"
                     android:padding="20dp"
                     android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎧" android:textSize="24sp" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Mood Playlist"
+                        android:text="Monthly Overview"
                         android:textColor="#FFFFFF"
                         android:textStyle="bold" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Lofi beats for focus."
+                        android:text="See your mood patterns unfold"
                         android:textColor="#888888"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -194,18 +194,18 @@
                     android:background="@drawable/glass_card_base"
                     android:padding="20dp"
                     android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🧠" android:textSize="24sp" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="AI Fact"
+                        android:text="Daily Motivation"
                         android:textColor="#FFFFFF"
                         android:textStyle="bold" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sleep affects vibes."
+                        android:text="Make today a good day!"
                         android:textColor="#888888"
                         android:textSize="12sp" />
                 </LinearLayout>
