@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "912653014623",
+    "project_id": "inspireus-ab616",
+    "storage_bucket": "inspireus-ab616.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:912653014623:android:4f3bf6fbeb220fd54eedea",
+        "android_client_info": {
+          "package_name": "com.example.inspireus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfab1rQLao74HGUN2MkyzfQImBYQeDEXk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
