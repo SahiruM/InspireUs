@@ -1,5 +1,6 @@
 package com.example.inspireus;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -36,19 +37,34 @@ public class ChooseActivity extends AppCompatActivity implements View.OnClickLis
         btnMusic.setOnClickListener(this);
         btnWriting.setOnClickListener(this);
     }
-
     @Override
     public void onClick(View v) {
 
         String selectedActivity = "";
+        String selectedMood = getIntent().getStringExtra("selected_mood");
 
         int id = v.getId();
+
         if (id == R.id.btn_drawing) {
             selectedActivity = "DRAWING";
+
+            Intent intent = new Intent(this, DrawingActivity.class);
+            intent.putExtra("mood", selectedMood);
+            startActivity(intent);
+
         } else if (id == R.id.btn_music) {
             selectedActivity = "MUSIC";
+
+            Intent intent = new Intent(this, MusicActivity.class);
+            intent.putExtra("mood", selectedMood);
+            startActivity(intent);
+
         } else if (id == R.id.btn_writing) {
             selectedActivity = "WRITING";
+
+            Intent intent = new Intent(this, WritingActivity.class);
+            intent.putExtra("mood", selectedMood);
+            startActivity(intent);
         }
 
         if (!selectedActivity.isEmpty()) {

@@ -11,28 +11,75 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.InspireUs">
-
+        <activity
+            android:name=".CanvasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".StatsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MonthlyActivityChartActivity"
+            android:exported="false" />
+        <activity
+            android:name=".WeeklyActivityChartActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MonthlyMoodChartActivity"
+            android:exported="false" />
+        <activity
+            android:name=".WeeklyMoodChartActivity"
+            android:exported="false" />
+        <activity
+            android:name=".WritingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MusicActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DrawingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AiModeActivity"
+            android:exported="true" />
+        <activity
+            android:name=".LazyMusicActivty"
+            android:exported="false" />
+        <activity
+            android:name=".BoredMusicActivity"
+            android:exported="false" />
+        <activity
+            android:name=".StressedMusicActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SadMusicActivity"
+            android:exported="true" />
+        <activity
+            android:name=".ChooseActivity"
+            android:exported="false" />
+        <activity
+            android:name=".QuickModeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
         <activity
             android:name=".SigninActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".SignupActivity"
             android:exported="true" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true" />
-
         <activity
             android:name=".test"
             android:exported="false" />
-
     </application>
 
 </manifest>

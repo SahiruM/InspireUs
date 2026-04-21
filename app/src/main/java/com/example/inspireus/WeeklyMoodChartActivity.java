@@ -141,7 +141,7 @@ public class WeeklyMoodChartActivity extends AppCompatActivity {
         barChart.getAxisRight().setDrawGridLines(false);
         barChart.getAxisLeft().setDrawLabels(false);
         barChart.getAxisRight().setEnabled(false);
-
+        barChart.setDoubleTapToZoomEnabled(false);
         XAxis xAxis = barChart.getXAxis();
         xAxis.setValueFormatter(new IndexAxisValueFormatter(weekDays));
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);

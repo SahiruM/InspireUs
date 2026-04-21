@@ -1,3 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,44 +12,79 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <!-- HEADER -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="32dp">
 
-            <TextView
+            <!-- Logo + Title -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:fontFamily="sans-serif-black"
-                android:letterSpacing="0.05"
-                android:text="InspireUs"
-                android:textColor="#D2FF00"
-                android:textSize="40sp" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
+                <ImageView
+                    android:layout_width="80dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="-25dp"
+                    android:layout_marginEnd="-17dp"
+                    android:contentDescription="InspireUs Logo"
+                    android:src="@drawable/inspireus_logo" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="0.05"
+                    android:text="InspireUs"
+                    android:textColor="#D2FF00"
+                    android:textSize="40sp" />
+
+            </LinearLayout>
+
+            <!-- Profile Icon -->
             <androidx.cardview.widget.CardView
                 android:layout_width="45dp"
                 android:layout_height="45dp"
                 android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
                 xmlns:app="http://schemas.android.com/apk/res-auto"
                 app:cardCornerRadius="22.5dp"
                 app:cardElevation="0dp"
                 app:cardBackgroundColor="#222222">
 
-                <ImageView
-                    android:id="@+id/profile_pic"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"/>
-<!--                    android:src="@drawable/ic_avatar_placeholder" -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/profile_card"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    app:cardCornerRadius="22.5dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#D2FF00">
+
+                    <TextView
+                        android:id="@+id/tv_profile_initial"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="?"
+                        android:textColor="#0F0F0F"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                </androidx.cardview.widget.CardView>
 
             </androidx.cardview.widget.CardView>
+
         </RelativeLayout>
 
+        <!-- WELCOME -->
         <TextView
+            android:id="@+id/tv_welcome_user"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Hey username4"
+            android:text="Hey user"
             android:textColor="#888888"
             android:textSize="16sp" />
 
@@ -60,6 +97,7 @@
             android:textSize="32sp"
             android:textStyle="bold" />
 
+        <!-- QUICK CHECK -->
         <LinearLayout
             android:id="@+id/btn_rapid_mode"
             android:layout_width="match_parent"
@@ -67,7 +105,10 @@
             android:layout_marginTop="28dp"
             android:background="@drawable/glass_card_green"
             android:orientation="horizontal"
-            android:padding="24dp">
+            android:padding="24dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -76,21 +117,23 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     android:text="Quick Check"
                     android:textColor="#D2FF00"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
                 <TextView
-                    android:text="Log it in one tap"
+                    android:text="Pick what feels right right now"
                     android:textColor="#BDBDBD"
                     android:textSize="14sp"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"/>
             </LinearLayout>
         </LinearLayout>
 
+        <!-- SMART MOOD -->
         <LinearLayout
             android:id="@+id/btn_ai_mode"
             android:layout_width="match_parent"
@@ -98,7 +141,10 @@
             android:layout_marginTop="12dp"
             android:background="@drawable/glass_card_purple"
             android:orientation="horizontal"
-            android:padding="24dp">
+            android:padding="24dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -107,21 +153,23 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     android:text="Smart Mood"
                     android:textColor="#A066FF"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
                 <TextView
-                    android:text="Deep vibe analysis"
+                    android:text="AI picked your vibe"
                     android:textColor="#BDBDBD"
                     android:textSize="14sp"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"/>
             </LinearLayout>
         </LinearLayout>
 
+        <!-- QUICK ACCESS -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -142,75 +190,124 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
+                <!-- WEEKLY MOOD -->
                 <LinearLayout
+                    android:id="@+id/card_weekly_mood"
                     android:layout_width="160dp"
                     android:layout_height="180dp"
                     android:layout_marginEnd="12dp"
                     android:background="@drawable/glass_card_base"
                     android:padding="20dp"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
                         android:text="Weekly Mood Chart"
                         android:textColor="#FFFFFF"
-                        android:textStyle="bold" />
-                    <TextView
+                        android:textStyle="bold"
+                        android:layout_marginTop="12dp"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
                         android:text="Track your emotional journey"
                         android:textColor="#888888"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
                 </LinearLayout>
 
+                <!-- MONTHLY MOOD -->
                 <LinearLayout
+                    android:id="@+id/card_monthly_mood"
                     android:layout_width="160dp"
                     android:layout_height="180dp"
                     android:layout_marginEnd="12dp"
                     android:background="@drawable/glass_card_base"
                     android:padding="20dp"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="Monthly Overview"
+                        android:text="Monthly Mood Chart"
                         android:textColor="#FFFFFF"
-                        android:textStyle="bold" />
-                    <TextView
+                        android:textStyle="bold"
+                        android:layout_marginTop="12dp"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="See your mood patterns unfold"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:text="See 30-day patterns"
                         android:textColor="#888888"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
                 </LinearLayout>
 
+                <!-- WEEKLY ACTIVITY -->
                 <LinearLayout
+                    android:id="@+id/card_weekly_activity"
+                    android:layout_width="160dp"
+                    android:layout_height="180dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/glass_card_base"
+                    android:padding="20dp"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+
+                    <TextView
+                        android:text="Weekly Activities"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:layout_marginTop="12dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:text="Your 7-day flow"
+                        android:textColor="#888888"
+                        android:textSize="12sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <!-- MONTHLY ACTIVITY -->
+                <LinearLayout
+                    android:id="@+id/card_monthly_activity"
                     android:layout_width="160dp"
                     android:layout_height="180dp"
                     android:background="@drawable/glass_card_base"
                     android:padding="20dp"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="Daily Motivation"
+                        android:text="Monthly Activities"
                         android:textColor="#FFFFFF"
-                        android:textStyle="bold" />
-                    <TextView
+                        android:textStyle="bold"
+                        android:layout_marginTop="12dp"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Make today a good day!"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:text="Your 30-day habits"
                         android:textColor="#888888"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
                 </LinearLayout>
+
             </LinearLayout>
         </HorizontalScrollView>
 
     </LinearLayout>
+
 </ScrollView>

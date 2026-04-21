@@ -7,7 +7,7 @@
     android:padding="24dp">
 
     <TextView
-        android:text="Choose Your Flow"
+        android:text="Choose Your Acitivty"
         android:textSize="28sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF"

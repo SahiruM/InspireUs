@@ -1,5 +1,6 @@
 package com.example.inspireus;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -54,10 +55,10 @@ public class DrawingActivity extends AppCompatActivity {
         // 🔹 Back button
         btnBack.setOnClickListener(v -> finish());
 
-        // 🔹 Fake Open Canvas button
-        btnOpenCanvas.setOnClickListener(v ->
-                Toast.makeText(this, "Drawing pad coming soon ✏️", Toast.LENGTH_SHORT).show()
-        );
+        btnOpenCanvas.setOnClickListener(v -> {
+            Intent intent = new Intent(DrawingActivity.this, CanvasActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void loadDrawingContent() {

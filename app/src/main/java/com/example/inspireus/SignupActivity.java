@@ -50,7 +50,6 @@ public class SignupActivity extends AppCompatActivity {
         tvLoginLink.setOnClickListener(v -> {
             Intent intent = new Intent(SignupActivity.this, SigninActivity.class);
             startActivity(intent);
-            // We don't finish() here so they can come back to signup if they want
         });
     }
 
@@ -109,9 +108,7 @@ public class SignupActivity extends AppCompatActivity {
                 });
     }
 
-    /**
-     * Toggles the loading overlay and button state
-     */
+
     private void showLoading(boolean isLoading) {
         if (isLoading) {
             loadingOverlay.setVisibility(View.VISIBLE);

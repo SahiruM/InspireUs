@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F0F0F"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:text="Mood Scan"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Answer honestly (1 = Not at all, 5 = Very much)"
+            android:textColor="#AAAAAA"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <!-- QUESTION TEMPLATE -->
+
+        <!-- Q1 -->
+        <TextView
+            android:text="1. Problems feel too hard to handle?"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <RadioGroup
+            android:id="@+id/q1_group"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <RadioButton android:id="@+id/q1_1" android:text="1" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q1_2" android:text="2" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q1_3" android:text="3" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q1_4" android:text="4" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q1_5" android:text="5" android:textColor="#FFFFFF"/>
+        </RadioGroup>
+
+        <!-- Q2 -->
+        <TextView
+            android:text="2. Feeling sad or emotionally low?"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <RadioGroup
+            android:id="@+id/q2_group"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <RadioButton android:id="@+id/q2_1" android:text="1" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q2_2" android:text="2" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q2_3" android:text="3" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q2_4" android:text="4" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q2_5" android:text="5" android:textColor="#FFFFFF"/>
+        </RadioGroup>
+
+        <!-- Q3 -->
+        <TextView
+            android:text="3. Nothing feels interesting?"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <RadioGroup
+            android:id="@+id/q3_group"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <RadioButton android:id="@+id/q3_1" android:text="1" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q3_2" android:text="2" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q3_3" android:text="3" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q3_4" android:text="4" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q3_5" android:text="5" android:textColor="#FFFFFF"/>
+        </RadioGroup>
+
+        <!-- Q4 -->
+        <TextView
+            android:text="4. Hard to start or finish tasks?"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <RadioGroup
+            android:id="@+id/q4_group"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <RadioButton android:id="@+id/q4_1" android:text="1" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q4_2" android:text="2" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q4_3" android:text="3" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q4_4" android:text="4" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q4_5" android:text="5" android:textColor="#FFFFFF"/>
+        </RadioGroup>
+
+        <!-- Q5 -->
+        <TextView
+            android:text="5. Hard to concentrate?"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <RadioGroup
+            android:id="@+id/q5_group"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <RadioButton android:id="@+id/q5_1" android:text="1" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q5_2" android:text="2" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q5_3" android:text="3" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q5_4" android:text="4" android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/q5_5" android:text="5" android:textColor="#FFFFFF"/>
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btn_submit_ai"
+            android:text="Scan"
+            android:backgroundTint="#D2FF00"
+            android:textColor="#000000"
+            android:textStyle="bold"
+            android:layout_marginTop="32dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>

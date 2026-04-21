@@ -5,11 +5,7 @@ import android.os.Bundle;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -19,7 +15,7 @@ public class ProfileActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
     private TextView tvUsername, tvInitial;
-    private LinearLayout btnLogout;
+    private LinearLayout btnLogout, btnViewStats, btnAboutUs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,16 +28,29 @@ public class ProfileActivity extends AppCompatActivity {
         tvUsername = findViewById(R.id.tv_full_username);
         tvInitial = findViewById(R.id.profile_initial_large);
         btnLogout = findViewById(R.id.btn_logout);
+        btnViewStats = findViewById(R.id.btn_view_stats);
+        btnAboutUs = findViewById(R.id.btn_about_us);
 
-        // Load User Data
-        String uid = mAuth.getCurrentUser().getUid();
-        db.collection("users").document(uid).get().addOnSuccessListener(doc -> {
-            if (doc.exists()) {
-                String name = doc.getString("username");
-                tvUsername.setText(name);
-                tvInitial.setText(name.substring(0,1).toUpperCase());
-            }
+        btnViewStats.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, StatsActivity.class);
+            startActivity(intent);
         });
+
+        if (mAuth.getCurrentUser() != null) {
+            String uid = mAuth.getCurrentUser().getUid();
+
+            db.collection("users").document(uid).get().addOnSuccessListener(doc -> {
+                if (doc.exists()) {
+                    String name = doc.getString("username");
+
+                    if (name != null && !name.isEmpty()) {
+                        tvUsername.setText(name);
+                        tvInitial.setText(name.substring(0, 1).toUpperCase());
+                    }
+                }
+            });
+        }
+
         btnLogout.setOnClickListener(v -> {
             mAuth.signOut();
             Intent intent = new Intent(ProfileActivity.this, SigninActivity.class);
@@ -49,6 +58,5 @@ public class ProfileActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
-
     }
 }
