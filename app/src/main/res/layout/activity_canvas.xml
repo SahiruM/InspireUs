@@ -1,0 +1,45 @@
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Toolbar -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <Button android:text="Undo" android:onClick="undo"/>
+            <Button android:text="Redo" android:onClick="redo"/>
+            <Button android:text="Clear" android:onClick="clear"/>
+
+            <Button android:text="Save" android:onClick="save"/>
+
+            <Button android:text="Eraser" android:onClick="eraser"/>
+
+            <Button android:text="Black" android:onClick="black"/>
+            <Button android:text="Red" android:onClick="red"/>
+            <Button android:text="Blue" android:onClick="blue"/>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Brush Size -->
+    <SeekBar
+        android:id="@+id/brush_size"
+        android:max="50"
+        android:progress="10"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <!-- Drawing Area -->
+    <com.example.inspireus.DrawingView
+        android:id="@+id/drawing_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</LinearLayout>
