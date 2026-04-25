@@ -1,68 +1,38 @@
 package com.example.inspireus;
 
-import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.os.Environment;
-import android.view.View;
-import android.widget.SeekBar;
-import android.widget.Toast;
+import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.io.File;
-import java.io.FileOutputStream;
-
 public class CanvasActivity extends AppCompatActivity {
 
-    private DrawingView drawingView;
+    CanvasView canvasView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_canvas);
 
-        drawingView = findViewById(R.id.drawing_view);
+        canvasView = findViewById(R.id.canvasView);
 
-        SeekBar seekBar = findViewById(R.id.brush_size);
-        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                drawingView.setStrokeWidth(progress);
-            }
+        TextView black = findViewById(R.id.btn_black);
+        TextView red = findViewById(R.id.btn_red);
+        TextView blue = findViewById(R.id.btn_blue);
+        TextView eraser = findViewById(R.id.btn_eraser);
+        TextView undo = findViewById(R.id.btn_undo);
+        TextView clear = findViewById(R.id.btn_clear);
 
-            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-            @Override public void onStopTrackingTouch(SeekBar seekBar) {}
-        });
-    }
+        black.setOnClickListener(v -> canvasView.setColor(Color.WHITE));
+        red.setOnClickListener(v -> canvasView.setColor(Color.RED));
+        blue.setOnClickListener(v -> canvasView.setColor(Color.BLUE));
 
-    public void undo(View v) { drawingView.undo(); }
-    public void redo(View v) { drawingView.redo(); }
-    public void clear(View v) { drawingView.clearCanvas(); }
+        eraser.setOnClickListener(v -> canvasView.setColor(Color.BLACK));
 
-    public void black(View v) { drawingView.setColor(android.graphics.Color.BLACK); }
-    public void red(View v) { drawingView.setColor(android.graphics.Color.RED); }
-    public void blue(View v) { drawingView.setColor(android.graphics.Color.BLUE); }
+        undo.setOnClickListener(v -> canvasView.undo());
 
-    public void eraser(View v) { drawingView.enableEraser(); }
-
-    public void save(View v) {
-        try {
-            Bitmap bitmap = drawingView.getBitmap();
-
-            File file = new File(
-                    getExternalFilesDir(Environment.DIRECTORY_PICTURES),
-                    "drawing_" + System.currentTimeMillis() + ".png"
-            );
-
-            FileOutputStream fos = new FileOutputStream(file);
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
-            fos.close();
-
-            Toast.makeText(this, "Saved: " + file.getAbsolutePath(), Toast.LENGTH_LONG).show();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            Toast.makeText(this, "Save failed", Toast.LENGTH_SHORT).show();
-        }
+        clear.setOnClickListener(v -> canvasView.clearCanvas());
     }
 }

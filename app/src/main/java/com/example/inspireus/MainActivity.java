@@ -34,7 +34,8 @@ public class MainActivity extends AppCompatActivity {
         // Initialize Firebase
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
-
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        Seeder.seedWriting(db);
         // Initialize Views
         profileInitial = findViewById(R.id.tv_profile_initial);
         profileCard = findViewById(R.id.profile_card);

@@ -7,7 +7,7 @@
     android:padding="24dp">
 
     <TextView
-        android:text="Vibe Check"
+        android:text="Mood Check"
         android:textSize="28sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF"

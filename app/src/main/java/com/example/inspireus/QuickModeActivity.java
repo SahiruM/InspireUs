@@ -76,9 +76,8 @@ public class QuickModeActivity extends AppCompatActivity implements View.OnClick
         // Create data object for Firestore
         Map<String, Object> moodData = new HashMap<>();
         moodData.put("mood", mood);
-        moodData.put("timestamp", FieldValue.serverTimestamp()); // Essential for Weekly/Monthly stats
+        moodData.put("timestamp", FieldValue.serverTimestamp());
 
-        // Store in: users -> [UID] -> mood_history -> [Auto-ID]
         db.collection("users")
                 .document(userId)
                 .collection("mood_history")

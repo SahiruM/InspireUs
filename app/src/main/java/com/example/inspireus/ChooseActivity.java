@@ -89,9 +89,7 @@ public class ChooseActivity extends AppCompatActivity implements View.OnClickLis
                 .document(userId)
                 .collection("activity_history")
                 .add(activityData)
-                .addOnSuccessListener(documentReference ->
-                        Toast.makeText(this, "Flow saved 🔥", Toast.LENGTH_SHORT).show()
-                )
+
                 .addOnFailureListener(e ->
                         Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show()
                 );

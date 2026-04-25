@@ -1,45 +1,126 @@
-<LinearLayout
-    android:orientation="vertical"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0F0F0F">
 
-    <!-- Toolbar -->
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+
+
+    </LinearLayout>
+
+    <!-- TOOLBAR (GLASS STYLE) -->
     <HorizontalScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
 
         <LinearLayout
-            android:orientation="horizontal"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-            <Button android:text="Undo" android:onClick="undo"/>
-            <Button android:text="Redo" android:onClick="redo"/>
-            <Button android:text="Clear" android:onClick="clear"/>
+            <!-- BLACK -->
+            <TextView
+                android:id="@+id/btn_black"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:gravity="center"
+                android:text="🐻‍❄️"
+                android:textSize="20sp"
+                android:background="@drawable/glass_tool"
+                android:textColor="#FFFFFF" />
 
-            <Button android:text="Save" android:onClick="save"/>
+            <!-- RED -->
+            <TextView
+                android:id="@+id/btn_red"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:gravity="center"
+                android:text="🔴"
+                android:textSize="20sp"
+                android:background="@drawable/glass_tool"
+                android:textColor="#FFFFFF" />
 
-            <Button android:text="Eraser" android:onClick="eraser"/>
+            <!-- BLUE -->
+            <TextView
+                android:id="@+id/btn_blue"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:gravity="center"
+                android:text="🔵"
+                android:textSize="20sp"
+                android:background="@drawable/glass_tool"
+                android:textColor="#FFFFFF" />
 
-            <Button android:text="Black" android:onClick="black"/>
-            <Button android:text="Red" android:onClick="red"/>
-            <Button android:text="Blue" android:onClick="blue"/>
+            <!-- ERASER -->
+            <TextView
+                android:id="@+id/btn_eraser"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:gravity="center"
+                android:text="🩹"
+                android:textSize="20sp"
+                android:background="@drawable/glass_tool"
+                android:textColor="#FFFFFF" />
+
+            <!-- UNDO -->
+            <TextView
+                android:id="@+id/btn_undo"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:gravity="center"
+                android:text="↩"
+                android:textSize="20sp"
+                android:background="@drawable/glass_tool"
+                android:textColor="#FFFFFF" />
+
+            <!-- CLEAR -->
+            <TextView
+                android:id="@+id/btn_clear"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:gravity="center"
+                android:text="🗑"
+                android:textSize="20sp"
+                android:background="@drawable/glass_tool"
+                android:textColor="#FFFFFF" />
 
         </LinearLayout>
     </HorizontalScrollView>
 
-    <!-- Brush Size -->
-    <SeekBar
-        android:id="@+id/brush_size"
-        android:max="50"
-        android:progress="10"
+    <!-- DRAWING AREA CARD -->
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        android:layout_weight="1"
+        app:cardCornerRadius="20dp"
+        app:cardBackgroundColor="#151515"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <!-- Drawing Area -->
-    <com.example.inspireus.DrawingView
-        android:id="@+id/drawing_view"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        <com.example.inspireus.CanvasView
+            android:id="@+id/canvasView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#151515"/>
+
+    </androidx.cardview.widget.CardView>
 
 </LinearLayout>

@@ -74,10 +74,10 @@ public class SigninActivity extends AppCompatActivity {
                     showLoading(false);
                     Toast.makeText(SigninActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
 
-                    // Go to MainActivity / Home
+
                     Intent intent = new Intent(SigninActivity.this, MainActivity.class);
                     startActivity(intent);
-                    finish(); // Close login so user can't go back
+                    finish();
                 })
                 .addOnFailureListener(e -> {
                     showLoading(false);
