@@ -10,14 +10,19 @@ import java.util.ArrayList;
 
 public class CanvasView extends View {
 
+    private static final int CANVAS_BACKGROUND_COLOR = Color.rgb(21, 21, 21);
+    private static final float DEFAULT_STROKE_WIDTH = 12f;
+    private static final float ERASER_STROKE_WIDTH = 36f;
+
     private Paint paint = new Paint();
     private Path path = new Path();
 
     private ArrayList<Path> paths = new ArrayList<>();
     private ArrayList<Paint> paints = new ArrayList<>();
 
-    private int currentColor = Color.BLACK;
-    private float strokeWidth = 10f;
+    private int currentColor = Color.WHITE;
+    private float strokeWidth = DEFAULT_STROKE_WIDTH;
+    private boolean eraserMode = false;
 
     public CanvasView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -73,19 +78,29 @@ public class CanvasView extends View {
         return true;
     }
 
-    // 🔹 Change color
     public void setColor(int color) {
         currentColor = color;
+        eraserMode = false;
         paint.setColor(color);
+        paint.setStrokeWidth(strokeWidth);
     }
 
-    // 🔹 Brush size
+    public void setEraser() {
+        eraserMode = true;
+        paint.setColor(CANVAS_BACKGROUND_COLOR);
+        paint.setStrokeWidth(ERASER_STROKE_WIDTH);
+    }
+
     public void setStrokeWidth(float width) {
         strokeWidth = width;
-        paint.setStrokeWidth(width);
+        if (eraserMode) {
+            paint.setStrokeWidth(ERASER_STROKE_WIDTH);
+        } else {
+            paint.setColor(currentColor);
+            paint.setStrokeWidth(width);
+        }
     }
 
-    // 🔹 Clear canvas
     public void clearCanvas() {
         paths.clear();
         paints.clear();
@@ -93,12 +108,23 @@ public class CanvasView extends View {
         invalidate();
     }
 
-    // 🔹 Undo last stroke
     public void undo() {
         if (paths.size() > 0) {
             paths.remove(paths.size() - 1);
             paints.remove(paints.size() - 1);
             invalidate();
         }
+    }
+
+    public Bitmap exportBitmap() {
+        Bitmap bitmap = Bitmap.createBitmap(getWidth(), getHeight(), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        canvas.drawColor(CANVAS_BACKGROUND_COLOR);
+
+        for (int i = 0; i < paths.size(); i++) {
+            canvas.drawPath(paths.get(i), paints.get(i));
+        }
+
+        return bitmap;
     }
 }

@@ -1,6 +1,7 @@
 package com.example.inspireus;
 
 import android.content.Context;
+import android.content.res.AssetFileDescriptor;
 
 import org.tensorflow.lite.Interpreter;
 
@@ -11,7 +12,7 @@ import java.nio.channels.FileChannel;
 
 public class MoodPredictor {
 
-    private Interpreter interpreter;
+    private final Interpreter interpreter;
 
     public MoodPredictor(Context context) throws IOException {
         interpreter = new Interpreter(loadModelFile(context));
@@ -19,24 +20,15 @@ public class MoodPredictor {
 
     private MappedByteBuffer loadModelFile(Context context) throws IOException {
 
-        FileInputStream inputStream =
-                new FileInputStream(context.getAssets()
-                        .openFd("InspireUs_Model.tflite")
-                        .getFileDescriptor());
+        AssetFileDescriptor fileDescriptor = context.getAssets().openFd("InspireUs_Model.tflite");
 
-        FileChannel fileChannel = inputStream.getChannel();
+        try (FileInputStream inputStream = new FileInputStream(fileDescriptor.getFileDescriptor())) {
+            FileChannel fileChannel = inputStream.getChannel();
 
-        long startOffset = context.getAssets()
-                .openFd("InspireUs_Model.tflite")
-                .getStartOffset();
-
-        long declaredLength = context.getAssets()
-                .openFd("InspireUs_Model.tflite")
-                .getDeclaredLength();
-
-        return fileChannel.map(FileChannel.MapMode.READ_ONLY,
-                startOffset,
-                declaredLength);
+            return fileChannel.map(FileChannel.MapMode.READ_ONLY,
+                    fileDescriptor.getStartOffset(),
+                    fileDescriptor.getDeclaredLength());
+        }
     }
 
     public String predictMood(float[] inputValues) {
@@ -60,15 +52,15 @@ public class MoodPredictor {
 
         switch (maxIndex) {
             case 0:
-                return "Bored";
+                return "BORED";
             case 1:
-                return "Lazy";
+                return "LAZY";
             case 2:
-                return "Sad";
+                return "SAD";
             case 3:
-                return "Stressed";
+                return "STRESSED";
             default:
-                return "Unknown";
+                return "UNKNOWN";
         }
     }
 }

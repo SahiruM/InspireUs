@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -17,7 +18,8 @@ import java.util.List;
 
 public class MusicActivity extends AppCompatActivity {
 
-    private TextView txtTitle, btnBack;
+    private TextView txtTitle;
+    private ImageButton btnBack;
 
     private LinearLayout card1, card2;
     private TextView title1, sub1;
@@ -25,6 +27,7 @@ public class MusicActivity extends AppCompatActivity {
 
     private FirebaseFirestore db;
     private String mood;
+    private String modeTheme;
 
     private String url1, url2;
 
@@ -33,7 +36,7 @@ public class MusicActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_music);
 
-        // 🔹 Init views
+        // Init views
         btnBack = findViewById(R.id.btn_back);
         txtTitle = findViewById(R.id.txt_title);
 
@@ -45,8 +48,9 @@ public class MusicActivity extends AppCompatActivity {
 
         title2 = findViewById(R.id.txt_playlist_title_2);
         sub2 = findViewById(R.id.txt_playlist_sub_2);
+        modeTheme = ModeTheme.fromIntent(getIntent());
 
-        // 🔹 Get mood from intent
+        // Get mood from intent
         mood = getIntent().getStringExtra("mood");
 
         if (mood == null) {
@@ -59,13 +63,24 @@ public class MusicActivity extends AppCompatActivity {
 
         Log.d("MUSIC_DEBUG", "Mood: " + mood);
 
-        txtTitle.setText("Music for " + mood);
+        if (ModeTheme.SMART.equals(modeTheme)) {
+            txtTitle.setText("Music for you");
+        } else {
+            txtTitle.setText("Music for " + mood);
+        }
+        applyModeAccent();
 
         db = FirebaseFirestore.getInstance();
 
         loadMusic();
 
         btnBack.setOnClickListener(v -> finish());
+    }
+
+    private void applyModeAccent() {
+        int accentColor = ModeTheme.accentColor(modeTheme);
+        findViewById(R.id.screen_root).setBackgroundResource(ModeTheme.screenBorder(modeTheme));
+        btnBack.setColorFilter(accentColor);
     }
 
     private void loadMusic() {
@@ -87,7 +102,7 @@ public class MusicActivity extends AppCompatActivity {
                         return;
                     }
 
-                    // 🔹 First playlist
+                    // First playlist
                     if (docs.size() >= 1) {
                         DocumentSnapshot doc1 = docs.get(0);
 
@@ -98,7 +113,7 @@ public class MusicActivity extends AppCompatActivity {
                         card1.setOnClickListener(v -> openSpotify(url1));
                     }
 
-                    // 🔹 Second playlist
+                    // Second playlist
                     if (docs.size() >= 2) {
                         DocumentSnapshot doc2 = docs.get(1);
 
@@ -128,7 +143,7 @@ public class MusicActivity extends AppCompatActivity {
 
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
 
-        // 🔹 Try opening in Spotify app first
+        // Try opening in Spotify app first
         intent.setPackage("com.spotify.music");
 
         try {

@@ -25,15 +25,24 @@ public class AiModeActivity extends AppCompatActivity {
 
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
+    private MoodPredictor moodPredictor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ai_mode);
 
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+
         // Firebase init
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
+
+        try {
+            moodPredictor = new MoodPredictor(this);
+        } catch (IOException e) {
+            Toast.makeText(this, "AI model could not be loaded", Toast.LENGTH_SHORT).show();
+        }
 
         // RadioGroups
         q1 = findViewById(R.id.q1_group);
@@ -66,8 +75,20 @@ public class AiModeActivity extends AppCompatActivity {
                 int answer4 = getSelectedValue(q4);
                 int answer5 = getSelectedValue(q5);
 
-                // Predict mood
-                String predictedMood = predictMood(answer1, answer2, answer3, answer4, answer5);
+                if (moodPredictor == null) {
+                    Toast.makeText(AiModeActivity.this, "AI model is not ready", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                float[] answers = {
+                        answer1,
+                        answer2,
+                        answer3,
+                        answer4,
+                        answer5
+                };
+
+                String predictedMood = moodPredictor.predictMood(answers);
 
                 // Save to Firebase and go to ChooseActivity
                 saveMoodToFirebase(predictedMood);
@@ -81,21 +102,6 @@ public class AiModeActivity extends AppCompatActivity {
 
         // Make sure each RadioButton text is "1", "2", "3", "4", "5"
         return Integer.parseInt(selectedButton.getText().toString().trim());
-    }
-
-    private String predictMood(int q1, int q2, int q3, int q4, int q5) {
-        // Example simple rule-based logic
-        int total = q1 + q2 + q3 + q4 + q5;
-
-        if (total >= 20) {
-            return "STRESSED";
-        } else if (total >= 15) {
-            return "SAD";
-        } else if (total >= 10) {
-            return "BORED";
-        } else {
-            return "LAZY";
-        }
     }
 
     private void saveMoodToFirebase(String mood) {
@@ -117,6 +123,7 @@ public class AiModeActivity extends AppCompatActivity {
                 .addOnSuccessListener(documentReference -> {
                     Intent intent = new Intent(AiModeActivity.this, ChooseActivity.class);
                     intent.putExtra("selected_mood", mood);
+                    intent.putExtra(ModeTheme.EXTRA_MODE_THEME, ModeTheme.SMART);
                     startActivity(intent);
                     finish();
                 })

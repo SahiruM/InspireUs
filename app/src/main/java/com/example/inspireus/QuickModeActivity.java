@@ -26,6 +26,8 @@ public class QuickModeActivity extends AppCompatActivity implements View.OnClick
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_quick_mode); // Ensure this matches your XML file name
 
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+
         // 1. Initialize Firebase
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
@@ -86,6 +88,7 @@ public class QuickModeActivity extends AppCompatActivity implements View.OnClick
                     // Navigate to the next screen after successful save
                     Intent intent = new Intent(QuickModeActivity.this, ChooseActivity.class);
                     intent.putExtra("selected_mood", mood);
+                    intent.putExtra(ModeTheme.EXTRA_MODE_THEME, ModeTheme.QUICK);
                     startActivity(intent);
                 })
                 .addOnFailureListener(e -> {

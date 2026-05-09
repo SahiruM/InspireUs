@@ -7,6 +7,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <ImageButton
+        android:id="@+id/btn_back"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/glass_tool"
+        android:contentDescription="Go back"
+        android:padding="14dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_back_chevron" />
+
     <TextView
         android:text="Weekly Activity Breakdown"
         android:textColor="#A066FF"

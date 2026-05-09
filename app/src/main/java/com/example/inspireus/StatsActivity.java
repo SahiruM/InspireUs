@@ -20,12 +20,10 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 
 public class StatsActivity extends AppCompatActivity {
@@ -61,6 +59,8 @@ public class StatsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_stats);
+
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
 
         db = FirebaseFirestore.getInstance();
         mAuth = FirebaseAuth.getInstance();
@@ -163,8 +163,7 @@ public class StatsActivity extends AppCompatActivity {
 
                         if (weekIndex != selectedWeek) continue;
 
-                        String dayName = new SimpleDateFormat("EEE", Locale.getDefault()).format(cal.getTime());
-                        float[] moodCounts = weeklyData.get(dayName);
+                        float[] moodCounts = weeklyData.get(weekDays[getMondayFirstDayIndex(cal)]);
                         if (moodCounts == null) continue;
 
                         switch (mood) {
@@ -293,8 +292,7 @@ public class StatsActivity extends AppCompatActivity {
 
                         if (weekIndex != selectedWeek) continue;
 
-                        String dayName = new SimpleDateFormat("EEE", Locale.getDefault()).format(cal.getTime());
-                        float[] counts = weeklyData.get(dayName);
+                        float[] counts = weeklyData.get(weekDays[getMondayFirstDayIndex(cal)]);
                         if (counts == null) continue;
 
                         switch (activity) {
@@ -388,6 +386,10 @@ public class StatsActivity extends AppCompatActivity {
         if (day <= 14) return 1;
         if (day <= 21) return 2;
         return 3;
+    }
+
+    private int getMondayFirstDayIndex(Calendar calendar) {
+        return (calendar.get(Calendar.DAY_OF_WEEK) - Calendar.MONDAY + 7) % 7;
     }
 
     private Date[] getMonthRange(int month) {

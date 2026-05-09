@@ -6,6 +6,17 @@
     android:orientation="vertical"
     android:padding="24dp">
 
+    <ImageButton
+        android:id="@+id/btn_back"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/glass_tool"
+        android:contentDescription="Go back"
+        android:padding="14dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_back_chevron" />
+
     <androidx.cardview.widget.CardView
         android:layout_width="80dp"
         android:layout_height="80dp"
@@ -71,6 +82,23 @@
             android:layout_height="wrap_content"
             android:text="About Us"
             android:textColor="#A066FF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/btn_saved_writing"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/glass_card_base"
+        android:padding="20dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Saved Writing"
+            android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>

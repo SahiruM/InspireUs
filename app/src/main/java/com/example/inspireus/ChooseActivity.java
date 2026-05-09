@@ -20,11 +20,15 @@ public class ChooseActivity extends AppCompatActivity implements View.OnClickLis
     private LinearLayout btnDrawing, btnMusic, btnWriting;
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
+    private String modeTheme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose); // match your XML file name
+
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+        modeTheme = ModeTheme.fromIntent(getIntent());
 
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
@@ -36,6 +40,8 @@ public class ChooseActivity extends AppCompatActivity implements View.OnClickLis
         btnDrawing.setOnClickListener(this);
         btnMusic.setOnClickListener(this);
         btnWriting.setOnClickListener(this);
+
+        applyModeAccent();
     }
     @Override
     public void onClick(View v) {
@@ -50,6 +56,7 @@ public class ChooseActivity extends AppCompatActivity implements View.OnClickLis
 
             Intent intent = new Intent(this, DrawingActivity.class);
             intent.putExtra("mood", selectedMood);
+            intent.putExtra(ModeTheme.EXTRA_MODE_THEME, modeTheme);
             startActivity(intent);
 
         } else if (id == R.id.btn_music) {
@@ -57,6 +64,7 @@ public class ChooseActivity extends AppCompatActivity implements View.OnClickLis
 
             Intent intent = new Intent(this, MusicActivity.class);
             intent.putExtra("mood", selectedMood);
+            intent.putExtra(ModeTheme.EXTRA_MODE_THEME, modeTheme);
             startActivity(intent);
 
         } else if (id == R.id.btn_writing) {
@@ -64,6 +72,7 @@ public class ChooseActivity extends AppCompatActivity implements View.OnClickLis
 
             Intent intent = new Intent(this, WritingActivity.class);
             intent.putExtra("mood", selectedMood);
+            intent.putExtra(ModeTheme.EXTRA_MODE_THEME, modeTheme);
             startActivity(intent);
         }
 
@@ -93,5 +102,9 @@ public class ChooseActivity extends AppCompatActivity implements View.OnClickLis
                 .addOnFailureListener(e ->
                         Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show()
                 );
+    }
+
+    private void applyModeAccent() {
+        findViewById(R.id.screen_root).setBackgroundResource(ModeTheme.screenBorder(modeTheme));
     }
 }

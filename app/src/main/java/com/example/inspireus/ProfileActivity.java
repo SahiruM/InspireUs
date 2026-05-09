@@ -15,7 +15,7 @@ public class ProfileActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
     private TextView tvUsername, tvInitial;
-    private LinearLayout btnLogout, btnViewStats, btnAboutUs;
+    private LinearLayout btnLogout, btnViewStats, btnAboutUs, btnSavedWriting;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,14 +25,22 @@ public class ProfileActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+
         tvUsername = findViewById(R.id.tv_full_username);
         tvInitial = findViewById(R.id.profile_initial_large);
         btnLogout = findViewById(R.id.btn_logout);
         btnViewStats = findViewById(R.id.btn_view_stats);
         btnAboutUs = findViewById(R.id.btn_about_us);
+        btnSavedWriting = findViewById(R.id.btn_saved_writing);
 
         btnViewStats.setOnClickListener(v -> {
             Intent intent = new Intent(ProfileActivity.this, StatsActivity.class);
+            startActivity(intent);
+        });
+
+        btnSavedWriting.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, SavedWritingsActivity.class);
             startActivity(intent);
         });
 

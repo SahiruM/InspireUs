@@ -14,8 +14,6 @@ import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.*;
 import com.github.mikephil.charting.components.Legend;
-import java.text.SimpleDateFormat;
-import com.github.mikephil.charting.components.Legend;
 import java.util.*;
 
 public class WeeklyMoodChartActivity extends AppCompatActivity {
@@ -31,6 +29,8 @@ public class WeeklyMoodChartActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_weekly_mood_chart);
 
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+
         barChart = findViewById(R.id.barChart);
         db = FirebaseFirestore.getInstance();
         mAuth = FirebaseAuth.getInstance();
@@ -44,14 +44,13 @@ public class WeeklyMoodChartActivity extends AppCompatActivity {
 
         String userId = mAuth.getCurrentUser().getUid();
 
-        Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DAY_OF_YEAR, -6);
-        Date startDate = calendar.getTime();
+        Date[] range = getCurrentWeekRange();
 
         db.collection("users")
                 .document(userId)
                 .collection("mood_history")
-                .whereGreaterThan("timestamp", startDate)
+                .whereGreaterThanOrEqualTo("timestamp", range[0])
+                .whereLessThan("timestamp", range[1])
                 .get()
                 .addOnSuccessListener(snap -> {
 
@@ -71,10 +70,7 @@ public class WeeklyMoodChartActivity extends AppCompatActivity {
                             Calendar cal = Calendar.getInstance();
                             cal.setTime(timestamp.toDate());
 
-                            String dayName = new SimpleDateFormat("EEE", Locale.getDefault())
-                                    .format(cal.getTime());
-
-                            float[] moodCounts = weeklyData.get(dayName);
+                            float[] moodCounts = weeklyData.get(weekDays[getMondayFirstDayIndex(cal)]);
                             if (moodCounts == null) continue;
 
                             switch (mood) {
@@ -88,6 +84,27 @@ public class WeeklyMoodChartActivity extends AppCompatActivity {
 
                     showChart(weeklyData);
                 });
+    }
+
+    private Date[] getCurrentWeekRange() {
+        Calendar startCal = Calendar.getInstance();
+        startCal.setFirstDayOfWeek(Calendar.MONDAY);
+        startCal.set(Calendar.HOUR_OF_DAY, 0);
+        startCal.set(Calendar.MINUTE, 0);
+        startCal.set(Calendar.SECOND, 0);
+        startCal.set(Calendar.MILLISECOND, 0);
+
+        int dayOffset = (startCal.get(Calendar.DAY_OF_WEEK) - Calendar.MONDAY + 7) % 7;
+        startCal.add(Calendar.DAY_OF_MONTH, -dayOffset);
+
+        Calendar endCal = (Calendar) startCal.clone();
+        endCal.add(Calendar.DAY_OF_MONTH, 7);
+
+        return new Date[]{startCal.getTime(), endCal.getTime()};
+    }
+
+    private int getMondayFirstDayIndex(Calendar calendar) {
+        return (calendar.get(Calendar.DAY_OF_WEEK) - Calendar.MONDAY + 7) % 7;
     }
 
     private void showChart(Map<String, float[]> weeklyData) {
@@ -146,7 +163,7 @@ public class WeeklyMoodChartActivity extends AppCompatActivity {
         xAxis.setValueFormatter(new IndexAxisValueFormatter(weekDays));
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
         xAxis.setTextColor(Color.WHITE);
-        xAxis.setTextSize(8f);   // 🔥 BIGGER TEXT
+        xAxis.setTextSize(8f);
         xAxis.setGranularity(1f);
         xAxis.setDrawGridLines(false);
 

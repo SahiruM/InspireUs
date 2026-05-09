@@ -24,11 +24,14 @@ public class MonthlyMoodChartActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
 
     private final String[] weeks = {"1st Week","2nd Week","3rd Week","4th Week"};
+    private final String[] weekLabels = {"Days 1-7","Days 8-14","Days 15-21","Days 22+"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_monthly_mood_chart);
+
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
 
         barChart = findViewById(R.id.barChart);
         db = FirebaseFirestore.getInstance();
@@ -43,14 +46,13 @@ public class MonthlyMoodChartActivity extends AppCompatActivity {
 
         String userId = mAuth.getCurrentUser().getUid();
 
-        Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DAY_OF_YEAR, -29);
-        Date startDate = calendar.getTime();
+        Date[] range = getCurrentMonthRange();
 
         db.collection("users")
                 .document(userId)
                 .collection("mood_history")
-                .whereGreaterThan("timestamp", startDate)
+                .whereGreaterThanOrEqualTo("timestamp", range[0])
+                .whereLessThan("timestamp", range[1])
                 .get()
                 .addOnSuccessListener(snap -> {
 
@@ -95,6 +97,20 @@ public class MonthlyMoodChartActivity extends AppCompatActivity {
                 });
     }
 
+    private Date[] getCurrentMonthRange() {
+        Calendar startCal = Calendar.getInstance();
+        startCal.set(Calendar.DAY_OF_MONTH, 1);
+        startCal.set(Calendar.HOUR_OF_DAY, 0);
+        startCal.set(Calendar.MINUTE, 0);
+        startCal.set(Calendar.SECOND, 0);
+        startCal.set(Calendar.MILLISECOND, 0);
+
+        Calendar endCal = (Calendar) startCal.clone();
+        endCal.add(Calendar.MONTH, 1);
+
+        return new Date[]{startCal.getTime(), endCal.getTime()};
+    }
+
     private void showChart(Map<String, float[]> monthlyData) {
 
         List<BarEntry> entries = new ArrayList<>();
@@ -128,12 +144,14 @@ public class MonthlyMoodChartActivity extends AppCompatActivity {
         legend.setDrawInside(false);
 
         legend.setForm(Legend.LegendForm.CIRCLE);
-        legend.setFormSize(15f);
-        legend.setFormToTextSpace(10f);
-        legend.setXEntrySpace(20f);
-        legend.setYEntrySpace(10f);
+        legend.setFormSize(12f);
+        legend.setFormToTextSpace(6f);
+        legend.setXEntrySpace(12f);
+        legend.setYEntrySpace(8f);
+        legend.setWordWrapEnabled(true);
+        legend.setMaxSizePercent(0.9f);
 
-        legend.setTextSize(14f);
+        legend.setTextSize(13f);
         legend.setTextColor(Color.WHITE);
         legend.setTypeface(Typeface.DEFAULT_BOLD);
 
@@ -142,19 +160,29 @@ public class MonthlyMoodChartActivity extends AppCompatActivity {
         barChart.setData(data);
 
         barChart.getDescription().setEnabled(false);
-        barChart.setExtraBottomOffset(40f);
+        barChart.setExtraBottomOffset(72f);
+        barChart.setExtraLeftOffset(36f);
+        barChart.setExtraRightOffset(12f);
+        barChart.setMinOffset(12f);
+        barChart.setFitBars(true);
 
         barChart.getAxisLeft().setDrawGridLines(false);
+        barChart.getAxisLeft().setAxisMinimum(0f);
         barChart.getAxisRight().setDrawGridLines(false);
         barChart.getAxisLeft().setDrawLabels(false);
         barChart.getAxisRight().setEnabled(false);
         barChart.setDoubleTapToZoomEnabled(false);
+        barChart.setPinchZoom(false);
+        barChart.setScaleEnabled(false);
         XAxis xAxis = barChart.getXAxis();
-        xAxis.setValueFormatter(new IndexAxisValueFormatter(weeks));
+        xAxis.setValueFormatter(new IndexAxisValueFormatter(weekLabels));
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
         xAxis.setTextColor(Color.WHITE);
-        xAxis.setTextSize(10f);
+        xAxis.setTextSize(11f);
+        xAxis.setTypeface(Typeface.DEFAULT_BOLD);
         xAxis.setGranularity(1f);
+        xAxis.setLabelCount(weekLabels.length);
+        xAxis.setAvoidFirstLastClipping(false);
         xAxis.setDrawGridLines(false);
 
         barChart.getLegend().setTextColor(Color.WHITE);

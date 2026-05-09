@@ -1,19 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screen_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#0F0F0F">
 
-    <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="20dp"
-        android:padding="16dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="4dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/glass_tool"
+            android:contentDescription="Go back"
+            android:padding="14dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_back_chevron" />
 
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btn_save_gallery"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/glass_tool"
+            android:contentDescription="Save drawing to gallery"
+            android:padding="14dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_save_image" />
 
     </LinearLayout>
 
@@ -30,77 +56,161 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <!-- BLACK -->
-            <TextView
+            <!-- WHITE -->
+            <ImageButton
                 android:id="@+id/btn_black"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:layout_margin="8dp"
-                android:gravity="center"
-                android:text="🐻‍❄️"
-                android:textSize="20sp"
                 android:background="@drawable/glass_tool"
-                android:textColor="#FFFFFF" />
+                android:contentDescription="White brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_color_white" />
+
+            <!-- BLACK -->
+            <ImageButton
+                android:id="@+id/btn_black_color"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/glass_tool"
+                android:contentDescription="Black brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_color_black" />
 
             <!-- RED -->
-            <TextView
+            <ImageButton
                 android:id="@+id/btn_red"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:layout_margin="8dp"
-                android:gravity="center"
-                android:text="🔴"
-                android:textSize="20sp"
                 android:background="@drawable/glass_tool"
-                android:textColor="#FFFFFF" />
+                android:contentDescription="Red brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_color_red" />
 
             <!-- BLUE -->
-            <TextView
+            <ImageButton
                 android:id="@+id/btn_blue"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:layout_margin="8dp"
-                android:gravity="center"
-                android:text="🔵"
-                android:textSize="20sp"
                 android:background="@drawable/glass_tool"
-                android:textColor="#FFFFFF" />
+                android:contentDescription="Blue brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_color_blue" />
+
+            <!-- GREEN -->
+            <ImageButton
+                android:id="@+id/btn_green"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/glass_tool"
+                android:contentDescription="Green brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_color_green" />
+
+            <!-- YELLOW -->
+            <ImageButton
+                android:id="@+id/btn_yellow"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/glass_tool"
+                android:contentDescription="Yellow brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_color_yellow" />
+
+            <!-- PURPLE -->
+            <ImageButton
+                android:id="@+id/btn_purple"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/glass_tool"
+                android:contentDescription="Purple brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_color_purple" />
+
+            <!-- SMALL BRUSH -->
+            <ImageButton
+                android:id="@+id/btn_brush_small"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/glass_tool"
+                android:contentDescription="Small brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_brush_small" />
+
+            <!-- MEDIUM BRUSH -->
+            <ImageButton
+                android:id="@+id/btn_brush_medium"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/glass_tool"
+                android:contentDescription="Medium brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_brush_medium" />
+
+            <!-- LARGE BRUSH -->
+            <ImageButton
+                android:id="@+id/btn_brush_large"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/glass_tool"
+                android:contentDescription="Large brush"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_brush_large" />
 
             <!-- ERASER -->
-            <TextView
+            <ImageButton
                 android:id="@+id/btn_eraser"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:layout_margin="8dp"
-                android:gravity="center"
-                android:text="🩹"
-                android:textSize="20sp"
                 android:background="@drawable/glass_tool"
-                android:textColor="#FFFFFF" />
+                android:contentDescription="Eraser"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_eraser" />
 
             <!-- UNDO -->
-            <TextView
+            <ImageButton
                 android:id="@+id/btn_undo"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:layout_margin="8dp"
-                android:gravity="center"
-                android:text="↩"
-                android:textSize="20sp"
                 android:background="@drawable/glass_tool"
-                android:textColor="#FFFFFF" />
+                android:contentDescription="Undo"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_undo" />
 
             <!-- CLEAR -->
-            <TextView
+            <ImageButton
                 android:id="@+id/btn_clear"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:layout_margin="8dp"
-                android:gravity="center"
-                android:text="🗑"
-                android:textSize="20sp"
                 android:background="@drawable/glass_tool"
-                android:textColor="#FFFFFF" />
+                android:contentDescription="Clear canvas"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_trash" />
 
         </LinearLayout>
     </HorizontalScrollView>
